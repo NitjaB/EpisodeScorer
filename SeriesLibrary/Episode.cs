@@ -4,7 +4,9 @@ using System;
 public class Episode
 {
 
+    private const int MinAllowedScore = 1;
     private const int MaxAllowedScore  = 10;
+    private const int MinAllowedViewers = 0;
 
     private int viewers;
     private float scoreSum;
@@ -19,6 +21,17 @@ public class Episode
 
     public Episode(int viewers, float scoreSum, float maxScore)
     {
+        if (viewers < MinAllowedViewers) {
+            throw new ArgumentOutOfRangeException($"Viewers cant be less then: {MinAllowedViewers}");
+        }
+        if (scoreSum < 0) {
+            throw new ArgumentOutOfRangeException($"Score sum cant be less then: {MinAllowedScore}");
+        }
+        if(maxScore > MaxAllowedScore  || maxScore < MinAllowedScore)
+        {
+            throw new ArgumentOutOfRangeException($"Max score must be from {MinAllowedScore} to {MaxAllowedScore}");
+        }
+
         this.viewers = viewers;
         this.scoreSum = scoreSum;
         this.maxScore = maxScore;
@@ -41,9 +54,9 @@ public class Episode
 
     public void AddView(float score)
     {
-        if(score > MaxAllowedScore  || score < 1)
+        if(score > MaxAllowedScore  || score < MinAllowedScore)
         {
-            throw new ArgumentOutOfRangeException("User score must be from 0 to 10");
+            throw new ArgumentOutOfRangeException($"User score must be from {MinAllowedScore} to {MaxAllowedScore}");
         }
         this.scoreSum+=score;
         this.viewers++;

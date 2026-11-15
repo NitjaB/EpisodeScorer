@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SeriesLibrary/SeriesLibrary.csproj" />
+  <Project Path="SeriesUI/SeriesUI.csproj" />
+</Solution>

@@ -1,5 +1,6 @@
 namespace SeriesLibrary;
 using System;
+using System.Globalization;
 
 public class Episode
 {
@@ -11,15 +12,17 @@ public class Episode
     private int viewers;
     private float scoreSum;
     private float maxScore;
+    private Description description;
 
     public Episode()
     {
         viewers = 0;
         scoreSum = 0;
         maxScore = 0;
+        description = new Description(0, TimeSpan.Zero, string.Empty);
     }
 
-    public Episode(int viewers, float scoreSum, float maxScore)
+    public Episode(int viewers, float scoreSum, float maxScore, Description description)
     {
         if (viewers < MinAllowedViewers) {
             throw new ArgumentOutOfRangeException($"Viewers cant be less then: {MinAllowedViewers}");
@@ -35,6 +38,7 @@ public class Episode
         this.viewers = viewers;
         this.scoreSum = scoreSum;
         this.maxScore = maxScore;
+        this.description = description;
     }
 
     public float GetMaxScore()
@@ -64,5 +68,19 @@ public class Episode
         {
             this.maxScore = score;
         }
+    }
+    public static bool operator <(Episode a, Episode b)
+    {
+        return a.GetAverageScore() < b.GetAverageScore();
+    }
+
+    public static bool operator >(Episode a, Episode b)
+    {
+        return a.GetAverageScore() > b.GetAverageScore();
+    }
+
+    public override string ToString()
+    {
+        return $"{viewers},{scoreSum.ToString("0.##", CultureInfo.InvariantCulture)},{maxScore.ToString("0.##", CultureInfo.InvariantCulture)},{description}";
     }
 }
